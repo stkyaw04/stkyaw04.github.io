@@ -1,53 +1,53 @@
 import { useState } from 'react'
 import { Dialog, DialogTitle, DialogContent, Typography, Box } from '@mui/material'
-import ProjectCard from '../components/ProjectCard'
-import privyPrototype from '../assets/privy_prototype.png'
-import placeholder from '../assets/placeholder.png'
+import ProjectCard, { CARD_WIDTH } from '../components/ProjectCard'
+import { projects } from '../data/projects'
 
+const GAP = 32;
+const SIDE_OFFSET = 15;
 
 export default function DesignProjects() {
+  const [selected, setSelected] = useState(null)
   const [open, setOpen] = useState(false)
 
+  const items = projects.filter((p) => p.tags.includes('design'))
+
+  const handleOpen = (project) => {
+    setSelected(project)
+    setOpen(true)
+  }
+
   return (
-    <>
-      <Box sx={{ 
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 3,
-        pt: 8,
-        px: 10,}}
+    <Box sx={{ pt: 8, px: SIDE_OFFSET }}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: `repeat(auto-fill, ${CARD_WIDTH}px)`,
+          justifyContent: 'space-between',
+          columnGap: `${GAP}px`,
+          rowGap: 6,
+          maxWidth: `${3 * CARD_WIDTH + 2 * GAP}px`,
+          mx: 'auto',
+        }}
       >
-        <ProjectCard
-          title="Privy"
-          context="Macathon 24-hour Entrepreneurship & Innovation Challenge"
-          description="Bathroom stall privacy cover for uncomfortable gaps"
-          media={privyPrototype}
-          onClick={() => setOpen(true)}
-        />
-
-        <ProjectCard
-          title="Sick Drift"
-          context="Human-Computer Interaction Course Design Sprint"
-          description="Accessible Game Controller for Single-Handed Gamers"
-          media={placeholder}
-          onClick={() => setOpen(true)}
-        />
-
-        <ProjectCard
-          title="The Third Limb Cane"
-          context="IB Design Technology HL Internal Assesment"
-          description="Cane with a Grabber for Users with Limited Mobility"
-          media={placeholder}
-          onClick={() => setOpen(true)}
-        />
-
-        <Dialog open={open} onClose={() => setOpen(false)}>
-          <DialogTitle>Privy</DialogTitle>
-          <DialogContent>
-            <Typography>More details about the project go here.</Typography>
-          </DialogContent>
-        </Dialog>
+        {items.map((p) => (
+          <ProjectCard key={p.id} {...p} onClick={() => handleOpen(p)} />
+        ))}
       </Box>
-    </>
+
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        aria-labelledby="project-dialog-title"
+        fullWidth
+        maxWidth="sm"
+      >
+        {/* `selected` is kept after closing so the text doesn't vanish mid fade-out */}
+        <DialogTitle id="project-dialog-title">{selected?.title}</DialogTitle>
+        <DialogContent>
+          <Typography>{selected?.details}</Typography>
+        </DialogContent>
+      </Dialog>
+    </Box>
   )
 }

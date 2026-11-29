@@ -8,16 +8,15 @@ import Writing from './pages/Writing'
 import Research from './pages/Research'
 import { IconButton } from '@mui/material'
 import HomeIcon from '@mui/icons-material/Home'
-import Website from './pages/Website'
 import { useTheme } from '@mui/material'
 import Petals from './components/Petals'
+import ProjectDetails from './pages/ProjectDetails'
 
 const pages = [
   { id: 'design', label: 'Design Projects' },
   { id: 'technical', label: 'Technical Projects' },
   { id: 'research', label: 'Research' },
   { id: 'writing', label: 'Papers & Prose' },
-  { id: 'website', label: 'About This Website' },
 ]
 
 const lifted = {
@@ -29,7 +28,13 @@ const lifted = {
 
 function App() {
   const [page, setPage] = useState('home') // default page on first load
+  const [project, setProject] = useState(null)
   const theme = useTheme()
+
+  const goTo = (id) => {
+    setPage(id)
+    setProject(null)
+  }
 
   return (
     <>
@@ -48,7 +53,7 @@ function App() {
       </Typography>
       <div className="page-menu">
         <ButtonGroup variant="outlined">
-          <IconButton aria-label="Home Page" onClick={() => setPage('home')} sx={{mr: 2, color: theme.palette.icon.main}}>
+          <IconButton aria-label="Home Page" onClick={() => goTo('home')} sx={{mr: 2, color: theme.palette.icon.main}}>
             <HomeIcon />
           </IconButton>
           {pages.map(({ id, label }) => (
@@ -56,7 +61,7 @@ function App() {
               key={id}
               variant={page === id ? 'contained' : 'outlined'}
               aria-current={page === id ? 'page' : undefined}
-              onClick={() => setPage(id)}
+              onClick={() => goTo(id)}
               sx={page === id ? undefined : lifted}
             >
               {label}
@@ -66,12 +71,17 @@ function App() {
       </div>
     </div>
 
-      {page === 'home' && <Home />}
-      {page === 'technical' && <TechnicalProjects />}
-      {page === 'design' && <DesignProjects />}
-      {page === 'research' && <Research />}
-      {page === 'writing' && <Writing />}
-      {page === 'website' && <Website />}
+      {project ? (
+        <ProjectDetails project={project} onBack={() => setProject(null)} />
+      ) : (
+        <>
+          {page === 'home' && <Home />}
+          {page === 'technical' && <TechnicalProjects onSelect={setProject} />}
+          {page === 'design' && <DesignProjects onSelect={setProject} />}
+          {page === 'research' && <Research />}
+          {page === 'writing' && <Writing />}
+        </>
+      )}
     </>
   )
 }

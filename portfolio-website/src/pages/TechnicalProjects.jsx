@@ -8,12 +8,13 @@ import { projects } from '../data/projects'
 const GAP = 32;
 const SIDE_OFFSET = 15;
 
-export default function TechnicalProjects() {
+export default function TechnicalProjects({onSelect}) {
     
     const [selected, setSelected] = useState(null)
     const [open, setOpen] = useState(false)
   
     const items = projects.filter((p) => p.tags.includes('technical'))
+
     return (
       <>
       <Box sx={{ pt: 8, px: SIDE_OFFSET }}>
@@ -27,16 +28,9 @@ export default function TechnicalProjects() {
           mx: 'auto',   
         }}>
           {items.map((p) => (
-            <ProjectCard key={p.id} {...p} onClick={() => setOpen(true)} />
+            <ProjectCard key={p.id} {...p} onClick={() => onSelect(p)} />
           ))}
         </Box>
-  
-          <Dialog open={open} onClose={() => setOpen(false)}>
-            <DialogTitle>Privy</DialogTitle>
-            <DialogContent>
-              <Typography>More details about the project go here.</Typography>
-            </DialogContent>
-          </Dialog>
       </Box>
       </>
     )

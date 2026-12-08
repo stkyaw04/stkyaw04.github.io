@@ -78,7 +78,7 @@ function App() {
           {page === 'home' && <Home />}
           {page === 'technical' && <TechnicalProjects onSelect={setProject} />}
           {page === 'design' && <DesignProjects onSelect={setProject} />}
-          {page === 'research' && <Research />}
+          {page === 'research' && <Research onSelect={setProject} />}
           {page === 'writing' && <Writing />}
         </>
       )}

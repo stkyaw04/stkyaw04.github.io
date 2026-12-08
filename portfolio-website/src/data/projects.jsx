@@ -6,94 +6,478 @@ import skinLesionClassifier from '../assets/skin_lesion_classifier.png'
 import draftRace from '../assets/draft_race.png'
 import micromouse from '../assets/micromouse.png'
 import thinkneuro from '../assets/thinkneuro.png'
+import honors from '../assets/braille_keyboard_hifi.jpeg'
 
-export const projects = [
+const projectDetails = [
   {
     id: 'privy',
-    title: 'Privy',
-    context: 'Macathon Entrepreneurship and Innovation Competition',
-    description: 'A bathroom stall privacy cover for uncomfortable gaps.',
-    summary: 'A bathroom stall privacy cover for uncomfortable gaps.',
-    role: 'Designer, builder',
-    team: '4 students',
-    timeline: '24 hours',
-    tools: '3D printing, CAD',
-    media: privy,
-    tags: ['design'],
-    sections: [
-      { heading: 'Problem', body: 'Gaps in stall doors make people uneasy...' },
-      {
-        heading: 'Process',
-        body: 'We started with sketches...',
-        images: [
-          // { src: sketchImg, caption: 'Early sketches' },
-          // { src: printImg, caption: 'First print' },
-        ],
-      },
-      { heading: 'Result', body: 'What shipped and what you learned...' },
+    title: 'The Privy',
+    description: 'A keychain-sized cover for restroom stall gaps.',
+    tags: [
+      'design'
     ],
+    gallery: [
+      {
+        src: privy,
+        alt: 'The Privy prototype',
+        caption: 'The Privy prototype'
+      }
+    ],
+    overview: "A physical high-fidelity prototype of a portable keychain that covers the gap in a restroom stall door made for Macalester's 24-hour innovation competition, winning first place amongst 18 teams.",
+    context: 'Macathon 24-Hour Innovation & Entrepreneurship Competition',
+    collaboration: '6 teammates',
+    role: 'Design and Prototype Lead',
+    timeline: '24 hours',
+    tools: 'CAD, 3D printing, user interviews',
+    status: 'Completed',
+    links: [
+      {
+        label: 'Team Pangea takes first place in Macathon 2026 - Macalester News',
+        url: 'https://www.macalester.edu/news/2026/11/team-pangea-takes-first-place-in-macathon-2026/'
+      }
+    ],
+    embeds: [
+      {
+        kind: 'iframe',
+        title: 'Explore the Macathon pitch',
+        src: 'https://www.canva.com/design/DAHaPhVMK6c/Wjz9iEoXcgHC0jYvKwwSTw/view?embed',
+        ratio: '16 / 9'
+      }
+    ],
+    sections: [
+      {
+        heading: 'The Project',
+        body: 'We noticed gaps in restroom stall doors across campus that left a direct line of sight into the stall. Solo travelers were one of our initial target groups because they often use unfamiliar restrooms on the go. We wanted to give them a way to get more privacy with something small enough to carry on their keys.',
+        contribution: 'Helped develop the concept for a keychain-sized restroom stall gap cover, explored different mechanisms, and refined the design through iterative prototypes. I then modeled, 3D-printed and assembled the final prototype.'
+      },
+      {
+        heading: 'The Process',
+        body: 'We spent the first few hours of Macathon brainstorming before choosing a problem we had noticed across campus: gaps in restroom stall doors. We interviewed potential users, built a keychain-sized cover, and revised the mechanism during the sprint. I modeled and 3D-printed parts for the prototype we demonstrated to the judges.\n' +
+          '\n' +
+          'We chose a keychain format so travelers could carry the cover on something they already take with them. That gave us a size constraint when we revised the mechanism.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for an early sketch or prototype'
+          },
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for a revised prototype or workflow'
+          }
+        ]
+      },
+      {
+        heading: 'Outcomes',
+        body: 'Won first place at Macathon in 2026. The judges told us our pitch helped people recognize how common restroom stall gaps are and got people outside our initial target groups to care about both the problem and the product.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for the final prototype, screenshot, or results figure'
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'sick-drift',
     title: 'Sick Drift',
+    description: 'A ten-button game controller designed for play with one hand.',
+    overview: "The prototype uses ten mechanical switches and sends keyboard inputs through CircuitPython.",
+    tags: [
+      'design'
+    ],
+    gallery: [
+      {
+        src: sickDrift,
+        alt: 'Ten-button controller prototype',
+        caption: 'Ten-button controller prototype'
+      }
+    ],
     context: 'Human-Computer Interaction Course Design Sprint',
-    description: 'Accessible Game Controller for Single-Handed Gamers',
-    media: sickDrift,
-    tags: ['design'],
-    details: 'More details about Sick Drift go here.',
+    role: 'Designer and hardware prototyper',
+    tools: 'CAD, 3D printing, Gateron switches, Adafruit NeoKey breakout boards, CircuitPython',
+    status: 'Prototype developed',
+    sections: [
+      {
+        heading: 'The Project',
+        body: 'Many games ask players to move and perform another action at the same time. We wanted to explore how a controller could make those combinations reachable for someone playing with one hand.',
+        contribution: 'Iterated on the curved handle, recessed the switch mounts, and designed custom keycaps for the prototype.'
+      },
+      {
+        heading: 'The Process',
+        body: 'We developed low- and high-fidelity prototypes and iterated on the handle and button placement. For evaluation, we planned to compare the same gameplay sequence before and after remapping the controls, watching for grip shifts, missed inputs, accidental presses, and fatigue.\n' +
+          '\n' +
+          'We focused the sprint on a right-handed layout for players with enough finger mobility to reach the switches. The breakout boards constrained how closely we could place the buttons, so we planned to use remapping to see which reach issues would still require a hardware change.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for an early sketch or prototype'
+          },
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for a revised prototype or workflow'
+          }
+        ]
+      },
+      {
+        heading: 'Outcomes',
+        body: 'Built a right-handed prototype with ten mechanical buttons and CircuitPython keyboard input.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for the final prototype, screenshot, or results figure'
+          }
+        ]
+      },
+      {
+        heading: 'Reflections',
+        body: 'The right-handed layout and fixed button spacing limit who can use the prototype. I would involve left-handed players and players with limited reach or grip earlier in the next iteration.'
+      }
+    ]
   },
   {
     id: 'third-limb',
     title: 'The Third Limb Cane',
+    description: 'A mobility cane with a built-in grabber for picking up objects.',
+    overview: "The built-in grabber lets a user carry a reach aid and a mobility cane as one device.",
+    tags: [
+      'design'
+    ],
+    gallery: [
+      {
+        src: thirdLimb,
+        alt: 'Cane and grabber prototype',
+        caption: 'Cane and grabber prototype'
+      }
+    ],
     context: 'IB Design Technology HL Internal Assessment',
-    description: 'Cane with a Grabber for Users with Limited Mobility',
-    media: thirdLimb,
-    tags: ['design'],
-    details: 'More details about The Third Limb Cane go here.',
+    role: 'Designer and prototyper',
+    tools: 'CAD, physical prototyping, user interviews',
+    status: 'Completed',
+    sections: [
+      {
+        heading: 'The Project',
+        body: 'Picking up a dropped object can be difficult when bending is uncomfortable or when one hand is already holding a cane for balance.',
+        contribution: 'Conducted interviews, modeled the design in CAD, and refined and documented the prototype.'
+      },
+      {
+        heading: 'The Process',
+        body: 'I used interviews to understand how people approached reaching and picking up objects. I translated the design into CAD, refined the prototype, and documented the iterations as part of the assessment.\n' +
+          '\n' +
+          'I integrated the grabber into the cane so the two functions could travel together in one device.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for an early sketch or prototype'
+          },
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for a revised prototype or workflow'
+          }
+        ]
+      },
+      {
+        heading: 'Outcomes',
+        body: 'Developed and documented a prototype that combines a cane and a grabber.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for the final prototype, screenshot, or results figure'
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'skin_lesion_classifier',
     title: 'Skin Lesion Malignancy Classifier',
+    description: 'An image classifier for benign and malignant skin lesions, with an evaluation across skin tones.',
+    overview: "We trained an image classifier and evaluated malignant-lesion recall alongside overall accuracy.",
+    tags: [
+      'technical'
+    ],
+    gallery: [
+      {
+        src: skinLesionClassifier,
+        alt: 'Skin lesion classifier project visual',
+        caption: 'Skin lesion classifier project visual'
+      }
+    ],
     context: 'Introduction to AI Capstone',
-    description: 'AI model for classifying skin lesions as malignant or benign',
-    media: skinLesionClassifier,
-    tags: ['technical'],
-    details: 'More details about the Skin Lesion Malignancy Classifier go here.',
+    role: 'Machine learning project contributor',
+    tools: 'Python, TensorFlow, HAM10000, Diverse Dermatology Images (DDI)',
+    status: 'Completed',
+    sections: [
+      {
+        heading: 'The Project',
+        body: 'We wanted to understand how well a skin lesion classifier performed across skin tones and how often it missed malignant lesions.',
+        contribution: 'Worked on image augmentation, TensorFlow model development, and evaluation of classification performance.'
+      },
+      {
+        heading: 'The Process',
+        body: 'We used HAM10000 and DDI in our experiments, expanded approximately 650 images to 10,000 through augmentation, and tracked validation recall alongside accuracy.\n' +
+          '\n' +
+          'We tracked malignant-lesion recall because it measures how many malignant examples the model correctly identifies. Overall accuracy alone can obscure those misses.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for an early sketch or prototype'
+          },
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for a revised prototype or workflow'
+          }
+        ]
+      },
+      {
+        heading: 'Outcomes',
+        body: 'Validation recall increased from 34% to 78%, with approximately 82% accuracy. The project poster was accepted to Rice AI in Health 2026.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for the final prototype, screenshot, or results figure'
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'draft_race',
     title: 'Draft Race',
+    description: 'A text editor that turns a timed writing session into a race inspired by The Tortoise and the Hare.',
+    overview: "The editor pairs a countdown with a race inspired by The Tortoise and the Hare to give writers a finish line for a drafting session.",
+    tags: [
+      'technical'
+    ],
+    gallery: [
+      {
+        src: draftRace,
+        alt: 'Draft Race writing editor',
+        caption: 'Draft Race writing editor'
+      }
+    ],
     context: 'Software Development & Design Course Project',
-    description: 'A text editor encourages writing through a competitive race against time with the tortoise and hare story',
-    media: draftRace,
-    tags: ['technical'],
-    details: 'More details about the Draft Race go here.',
+    sections: [
+      {
+        heading: 'The Project',
+        body: 'Draft Race explores whether a short, playful challenge can make it easier to get a first draft started.'
+      },
+      {
+        heading: 'The Process',
+        body: 'The project combined a text editor with a timed writing challenge and used The Tortoise and the Hare as the premise for the race.\n' +
+          '\n' +
+          'The countdown gives writers a clear finish line for the session, and the fable makes the timer part of the experience.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for an early sketch or prototype'
+          },
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for a revised prototype or workflow'
+          }
+        ]
+      },
+      {
+        heading: 'Outcomes',
+        body: 'Developed a text editor with a timed race mechanic.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for the final prototype, screenshot, or results figure'
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'micromouse',
     title: 'Micromouse: Autonomous Mobile Robot',
+    description: 'A small autonomous robot built to navigate a maze.',
+    overview: "The capstone explored how navigation decisions translate into movement when a small robot traverses a physical maze.",
+    tags: [
+      'technical'
+    ],
+    gallery: [
+      {
+        src: micromouse,
+        alt: 'Micromouse robot prototype',
+        caption: 'Micromouse robot prototype'
+      }
+    ],
     context: 'Robotics: Bodies & Mind Capstone',
-    description: 'A small robot designed to navigate its surroundings autonomously',
-    media: micromouse,
-    tags: ['technical'],
-    details: 'More details about the Micromouse go here.',
+    role: 'Robotics project contributor',
+    status: 'Completed',
+    sections: [
+      {
+        heading: 'The Project',
+        body: 'We wanted to see how a small robot could use information about its surroundings to decide where to move through a maze.',
+        contribution: 'Helped build and test the Micromouse and investigate maze traversal.'
+      },
+      {
+        heading: 'The Process',
+        body: 'We built the robot and tested maze traversal on the physical platform to observe how its navigation decisions translated into movement.\n' +
+          '\n' +
+          'We used a physical maze to evaluate navigation so the robot had to make decisions and carry them out through its own movement.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for an early sketch or prototype'
+          },
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for a revised prototype or workflow'
+          }
+        ]
+      },
+      {
+        heading: 'Outcomes',
+        body: 'Built a Micromouse prototype and tested its maze traversal behavior.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for the final prototype, screenshot, or results figure'
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'thinkneuro',
     title: 'Neuroscience Bibliometrics Research',
-    context: 'ThinkNeuro LLC. Research',
-    description: "EEG-Based Wearable Devices for Early Detection and Digital Therapeutics in Alzheimer's Disease",
-    media: thinkneuro,
-    tags: ['research'],
-    details: 'More details about the ThinkNeuro Bibliometrics Research go here.',
+    description: 'A literature study of EEG-based wearables for early detection and digital therapeutics in Alzheimer’s disease.',
+    overview: "I built an interactive filter to help the team narrow roughly 5,000 publication records to about 100 papers for closer review.",
+    tags: [
+      'research'
+    ],
+    gallery: [
+      {
+        src: thinkneuro,
+        alt: 'ThinkNeuro research project visual',
+        caption: 'ThinkNeuro research project visual'
+      }
+    ],
+    context: 'ThinkNeuro LLC Research',
+    role: 'Research contributor and developer',
+    timeline: '2 weeks',
+    tools: 'Python, Streamlit, pandas, NumPy',
+    status: 'Completed',
+    sections: [
+      {
+        heading: 'The Project',
+        body: 'We wanted to identify studies relevant to Alzheimer’s disease within the broader literature on wearable devices.',
+        contribution: 'Built a Streamlit application to filter publication records and helped narrow the literature for review.'
+      },
+      {
+        heading: 'The Process',
+        body: 'I built an interactive filtering tool for the publication dataset. The team used the narrowed set of articles for closer review and summarized the work in an internal research poster.\n' +
+          '\n' +
+          'I made the filters interactive so the research team could refine the criteria and review the resulting article set in the same interface.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for an early sketch or prototype'
+          },
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for a revised prototype or workflow'
+          }
+        ]
+      },
+      {
+        heading: 'Outcomes',
+        body: 'Narrowed approximately 5,000 articles to about 100 highly relevant papers and contributed to an internal research poster.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for the final prototype, screenshot, or results figure'
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'honors',
     title: 'Braille-based Adaptable Keyboard',
+    description: 'An open-source braille chording keyboard that explores how people can adapt the layout of their input device.',
+    overview: "The micro:bit prototype uses six braille dot inputs and plug-in switches that users can move to try different layouts.",
+    tags: [
+      'research'
+    ],
+    gallery: [
+      {
+        src: honors,
+        alt: 'Adaptable braille keyboard prototype',
+        caption: 'Adaptable braille keyboard prototype'
+      }
+    ],
     context: 'MSCS Honors Thesis',
-    description: "An open-source, braille-based adaptable keyboard for visually impaired users",
-    media: placeholder,
-    tags: ['research'],
-    details: 'More details about the Honors Research go here.',
-  },
+    collaboration: 'Individual thesis advised by Prof. Lauren Milne',
+    role: 'Undergraduate honors researcher and designer',
+    timeline: 'Ongoing through spring 2027',
+    tools: 'BBC micro:bit, MakeCode, Bluetooth Low Energy HID, modular switches',
+    status: 'In progress',
+    sections: [
+      {
+        heading: 'The Project',
+        body: 'A fixed keyboard layout assumes that users can comfortably reach and press the same keys. I wanted to explore what happens when people can arrange the controls around their own reach and preferences.',
+        contribution: 'Designed a micro:bit-based prototype with movable switches and developed a participatory research plan for blind, low-vision, and sighted participants.'
+      },
+      {
+        heading: 'The Process',
+        body: 'I developed a prototype with six braille dot inputs and separate controls for common editing commands. For the planned study, participants will try a baseline layout and then experiment with their own configurations. I plan to use input tasks, interviews, and surveys to examine preferences, input errors, and how people recover from them.\n' +
+          '\n' +
+          'I used plug-in switches so participants can physically rearrange the controls during a session. This lets them try a layout and revise it themselves as they learn what feels comfortable.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for an early sketch or prototype'
+          },
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for a revised prototype or workflow'
+          }
+        ]
+      },
+      {
+        heading: 'Current Progress',
+        body: 'Developed a configurable braille chording prototype and designed a workshop to study how participants try and revise their layouts.',
+        images: [
+          {
+            src: placeholder,
+            alt: '',
+            caption: 'Placeholder for the final prototype, screenshot, or results figure'
+          }
+        ]
+      }
+    ]
+  }
 ]
+
+export const projects = projectDetails.map((project) => ({
+  ...project,
+  media: project.gallery?.[0]?.src
+}))

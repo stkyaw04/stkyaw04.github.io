@@ -10,6 +10,22 @@
   margin-top: 100px;
 }
 
+.project-links > h3 {
+  font: inherit;
+  margin: 0 0 0.25rem;
+}
+
+.project-links > ul {
+  margin-top: 0;
+}
+
+.project-presentation > iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
 /* --------------------- */
 .counter {
   font-size: 16px;

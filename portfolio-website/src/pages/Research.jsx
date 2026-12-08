@@ -6,7 +6,7 @@ import { projects } from '../data/projects'
 const GAP = 32;
 const SIDE_OFFSET = 15;
 
-export default function Research() {
+export default function Research({onSelect}) {
   const [selected, setSelected] = useState(null)
   const [open, setOpen] = useState(false)
 
@@ -31,22 +31,9 @@ export default function Research() {
         }}
       >
         {items.map((p) => (
-          <ProjectCard key={p.id} {...p} onClick={() => handleOpen(p)} />
+          <ProjectCard key={p.id} {...p} onClick={() => onSelect(p)} />
         ))}
       </Box>
-
-      <Dialog
-        open={open}
-        onClose={() => setOpen(false)}
-        aria-labelledby="project-dialog-title"
-        fullWidth
-        maxWidth="sm"
-      >
-        <DialogTitle id="project-dialog-title">{selected?.title}</DialogTitle>
-        <DialogContent>
-          <Typography>{selected?.details}</Typography>
-        </DialogContent>
-      </Dialog>
     </Box>
   )
 }

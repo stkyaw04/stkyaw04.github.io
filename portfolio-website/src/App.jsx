@@ -3,6 +3,7 @@ import {ButtonGroup, Button, Typography, Box} from '@mui/material'
 import './App.css'
 import DesignProjects from './pages/DesignProjects'
 import TechnicalProjects from './pages/TechnicalProjects'
+import DataProjects from './pages/DataProjects'
 import Home from './pages/Home'
 import Writing from './pages/Writing'
 import Research from './pages/Research'
@@ -15,6 +16,7 @@ import ProjectDetails from './pages/ProjectDetails'
 const pages = [
   { id: 'design', label: 'Design Projects' },
   { id: 'technical', label: 'Technical Projects' },
+  { id: 'data', label: 'Data Projects' },
   { id: 'research', label: 'Research' },
   { id: 'writing', label: 'Papers & Prose' },
 ]
@@ -78,6 +80,7 @@ function App() {
           {page === 'home' && <Home />}
           {page === 'technical' && <TechnicalProjects onSelect={setProject} />}
           {page === 'design' && <DesignProjects onSelect={setProject} />}
+          {page === 'data' && <DataProjects onSelect={setProject} />}
           {page === 'research' && <Research onSelect={setProject} />}
           {page === 'writing' && <Writing />}
         </>

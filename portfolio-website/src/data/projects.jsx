@@ -1,6 +1,6 @@
 import placeholder from '../assets/placeholder.png'
 import privy from '../assets/privy_prototype.png'
-import sickDrift from '../assets/sick_drift.jpeg'
+import sickDrift from '../assets/sick_stick/final_prototype.jpeg'
 import thirdLimb from '../assets/third_limb.png'
 import skinLesionClassifier from '../assets/skin_lesion_classifier.png'
 import draftRace from '../assets/draft_race.png'
@@ -96,7 +96,7 @@ const projectDetails = [
         caption: 'Ten-button controller prototype'
       }
     ],
-    context: 'Human-Computer Interaction Course Design Sprint',
+    context: 'Human-Computer Interaction',
     role: 'Designer and hardware prototyper',
     tools: 'CAD, 3D printing, Gateron switches, Adafruit NeoKey breakout boards, CircuitPython',
     status: 'Prototype developed',
@@ -156,7 +156,7 @@ const projectDetails = [
         caption: 'Cane and grabber prototype'
       }
     ],
-    context: 'IB Design Technology HL Internal Assessment',
+    context: 'Design Technology',
     role: 'Designer and prototyper',
     tools: 'CAD, physical prototyping, user interviews',
     status: 'Completed',
@@ -203,7 +203,8 @@ const projectDetails = [
     description: 'An image classifier for benign and malignant skin lesions, with an evaluation across skin tones.',
     overview: "We trained an image classifier and evaluated malignant-lesion recall alongside overall accuracy.",
     tags: [
-      'technical'
+      'technical',
+      'data'
     ],
     gallery: [
       {
@@ -212,7 +213,7 @@ const projectDetails = [
         caption: 'Skin lesion classifier project visual'
       }
     ],
-    context: 'Introduction to AI Capstone',
+    context: 'Artificial Intelligence',
     role: 'Machine learning project contributor',
     tools: 'Python, TensorFlow, HAM10000, Diverse Dermatology Images (DDI)',
     status: 'Completed',
@@ -268,7 +269,7 @@ const projectDetails = [
         caption: 'Draft Race writing editor'
       }
     ],
-    context: 'Software Development & Design Course Project',
+    context: 'Software Development & Design',
     sections: [
       {
         heading: 'The Project',
@@ -320,7 +321,7 @@ const projectDetails = [
         caption: 'Micromouse robot prototype'
       }
     ],
-    context: 'Robotics: Bodies & Mind Capstone',
+    context: 'Robotics: Bodies & Mind',
     role: 'Robotics project contributor',
     status: 'Completed',
     sections: [
@@ -472,6 +473,72 @@ const projectDetails = [
             caption: 'Placeholder for the final prototype, screenshot, or results figure'
           }
         ]
+      }
+    ]
+  },
+  {
+    id: 'database',
+    title: 'Modeling Art: A Museum Collection Da  tabase',
+    description: 'Exploring how art, authorship, and cultural heritage can be represented through relational database design.',
+    overview: 'A database design project using the Minneapolis Institute of Art (MIA) collection to explore entity-relationship modeling, data integrity, and the challenges of structuring real-world cultural data.',
+    tags: [
+      'data'
+    ],
+    gallery: [
+      {
+        src: placeholder,
+        alt: 'Entity-relationship diagram for the Minneapolis Institute of Art collection',
+        caption: 'Final entity-relationship model for the MIA collection'
+      }
+    ],
+    context: 'Database Management Systems',
+    collaboration: 'Team of three with Wesley Henry-Mitchell and Tanya Nangpal',
+    role: 'Database designer and data modeler',
+    timeline: 'Spring 2025',
+    tools: 'Entity-Relationship Modeling, Relational Database Design, Data Modeling',
+    status: 'Completed',
+    sections: [
+      {
+        heading: 'The Project',
+        body: 'How do you fit something as complicated as art into a database? At first glance, describing an artwork seems fairly straightforward. You have a title, an artist, a date, and perhaps a medium. But what happens when an artwork has multiple creators? What if its creator is unknown? What if it belongs to more than one culture?\n\n' +
+          'Using the Minneapolis Institute of Art collection, our team explored how to structure artwork metadata in a way that preserves these complexities while making the collection easier to navigate, query, and understand.',
+        contribution: 'Collaborated on analyzing collection metadata, identifying entities and relationships, defining integrity constraints, and refining our conceptual database schema through iterative modeling.'
+      },
+      {
+        heading: 'The Process',
+        body: 'Interestingly, none of us knew particularly much about art when we started this project. We realized that this made us fairly representative of one group of potential users: curious museum visitors who wanted to explore the collection without necessarily knowing what to look for.\n\n' +
+          'We began by examining the dataset and identifying three central entities: artworks, creators, and images. From there, we considered how different users, from casual visitors to art students and curators, might interact with the collection and what kinds of questions our database should accommodate.\n\n' +
+          'As we developed our entity-relationship model, we encountered several interesting modeling challenges. We introduced many-to-many relationships to accommodate collaborative works, multivalued attributes to represent multiple mediums and cultural affiliations, and a recursive relationship to connect related artworks.\n\n' +
+          'We also revisited several of our initial assumptions. For instance, using an artist’s name as a unique identifier seemed reasonable until we considered the possibility of multiple artists sharing the same name. This prompted us to introduce a composite key using the creator’s name and birth date.',
+        images: [
+          {
+            src: placeholder,
+            alt: 'Initial entity-relationship diagram for the museum collection',
+            caption: 'Our initial conceptual database model'
+          },
+          {
+            src: placeholder,
+            alt: 'Revised entity-relationship diagram with updated keys and relationship constraints',
+            caption: 'Refining entity identifiers, attributes, and relationship constraints'
+          }
+        ]
+      },
+      {
+        heading: 'The Final Design',
+        body: 'Our final conceptual schema represented artworks, creators, and images through a combination of composite, multivalued, and derived attributes, alongside recursive and many-to-many relationships. We defined cardinality and participation constraints to accommodate incomplete attribution, collaborative authorship, and works without available images.\n\n' +
+          'Beyond the technical design, we considered the broader implications of making cultural information publicly accessible, including artist visibility, intellectual property, ownership history, and the potential consequences of distributing digital reproductions of artwork.',
+        images: [
+          {
+            src: placeholder,
+            alt: 'Complete entity-relationship diagram showing artwork, creator, and image entities',
+            caption: 'Final entity-relationship model for the Minneapolis Institute of Art collection'
+          }
+        ]
+      },
+      {
+        heading: 'What I Learned',
+        body: 'One of my favorite realizations from this project was how much interpretation goes into designing a database. Every decision about what constitutes an entity, which attributes matter, and how relationships are defined reflects an assumption about the world we are trying to represent.\n\n' +
+          'I also came to appreciate how closely database design is tied to user experience. The decisions we make at the schema level ultimately determine what people can discover, what questions they can ask, and what information might inadvertently become difficult to find.'
       }
     ]
   }

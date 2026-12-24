@@ -1,5 +1,11 @@
 import placeholder from '../assets/placeholder.png'
-import privy from '../assets/privy_prototype.png'
+import privy from '../assets/the_privy/privy_prototype.png'
+import privy_first_place from '../assets/the_privy/first_place.jpeg'
+import privy_demo from '../assets/the_privy/demo_1.jpg'
+import privy_demo_2 from '../assets/the_privy/demo_2.jpg'
+import privy_model from '../assets/the_privy/privy_model.png'
+import privyDemo from '../assets/the_privy/privy_demo_vid.MOV'
+import privyAward from '../assets/the_privy/first_place_video.mov'
 import sickDrift from '../assets/sick_stick/final_prototype.jpeg'
 import thirdLimb from '../assets/third_limb.png'
 import skinLesionClassifier from '../assets/skin_lesion_classifier.png'
@@ -10,74 +16,95 @@ import honors from '../assets/braille_keyboard_hifi.jpeg'
 
 const projectDetails = [
   {
-    id: 'privy',
-    title: 'The Privy',
-    description: 'A keychain-sized cover for restroom stall gaps.',
-    tags: [
-      'design'
-    ],
+    id: "privy",
+    title: "The Privy",
+    description: "A portable, key-chain compatible tool for restroom stall gaps to build a comfortable bathroom experience anywhere",
+    overview: "The Privy is a keychain-sized prototype that unrolls a screen across a restroom stall gap. We built it during Macalester’s 24-hour innovation competition and won first place among 18 teams.",
+    tags: ["design"],
     gallery: [
       {
         src: privy,
-        alt: 'The Privy prototype',
-        caption: 'The Privy prototype'
+        alt: "The Privy prototype",
+        caption: "The Privy prototype built during Macathon."
+      },
+      {
+        src: privy_first_place,
+        alt: "The Privy winning the first place award",
+        caption: "Our team, Team Pangea, celebrating our first-place win at Macathon."
+      },
+      {
+        src: privy_demo,
+        alt: "The Privy in action",
+        caption: "The Privy being demoed at Macathon final presentations on stage."
+      },
+      {
+        src: privy_demo_2,
+        alt: "The Privy in action",
+        caption: "The Privy being demoed at Macathon final presentations on stage."
+      },
+      {
+        src: privy_model,
+        alt: "The Privy model",
+        caption: "The 3D model of The Privy prototype used for printing the parts."
       }
     ],
-    overview: "A physical high-fidelity prototype of a portable keychain that covers the gap in a restroom stall door made for Macalester's 24-hour innovation competition, winning first place amongst 18 teams.",
-    context: 'Macathon 24-Hour Innovation & Entrepreneurship Competition',
-    collaboration: '6 teammates',
-    role: 'Design and Prototype Lead',
-    timeline: '24 hours',
-    tools: 'CAD, 3D printing, user interviews',
-    status: 'Completed',
+    context: "Macathon 24-Hour Innovation & Entrepreneurship Competition",
+    collaboration: "Team of six with Lorenzo Gurrola, Elma Mosaic, Zai Spencer, Joseph Saputra, and Makol Chuol",
+    timeline: "24 hours",
+    status: "Completed",
+    role: "Prototyping lead",
+    tools: "Shapr3D, Bambu 3D printers, physical prototyping, and user interviews",
     links: [
       {
-        label: 'Team Pangea takes first place in Macathon 2026 - Macalester News',
-        url: 'https://www.macalester.edu/news/2026/11/team-pangea-takes-first-place-in-macathon-2026/'
+        label: "Team Pangea takes first place at Macathon — Macalester News",
+        url: "https://www.macalester.edu/news/2026/11/team-pangea-takes-first-place-in-macathon-2026/"
       }
     ],
     embeds: [
       {
-        kind: 'iframe',
-        title: 'Explore the Macathon pitch',
-        src: 'https://www.canva.com/design/DAHaPhVMK6c/Wjz9iEoXcgHC0jYvKwwSTw/view?embed',
-        ratio: '16 / 9'
+        kind: "iframe",
+        title: "Check out our final presentation!",
+        src: "https://www.canva.com/design/DAHaPhVMK6c/Wjz9iEoXcgHC0jYvKwwSTw/view?embed",
+        ratio: "16 / 9"
+      },
+      {
+        kind: "video",
+        title: "Prototype Demonstration",
+        src: privyDemo,
+        ratio: "16 / 9"
+      },
+      {
+        kind: "video",
+        title: "Award Ceremony",
+        src: privyAward,
+        ratio: "16 / 9"
       }
     ],
     sections: [
       {
-        heading: 'The Project',
-        body: 'We noticed gaps in restroom stall doors across campus that left a direct line of sight into the stall. Solo travelers were one of our initial target groups because they often use unfamiliar restrooms on the go. We wanted to give them a way to get more privacy with something small enough to carry on their keys.',
-        contribution: 'Helped develop the concept for a keychain-sized restroom stall gap cover, explored different mechanisms, and refined the design through iterative prototypes. I then modeled, 3D-printed and assembled the final prototype.'
+        heading: "Motivation",
+        body: "The idea started in a restroom in Olin-Rice, where the stall-door gap was wide enough for me to make eye contact with someone washing their hands. My teammates had noticed similar gaps, although the level of discomfort varied. Conversations with our advisors opened up a discussion about how common these gaps are in the United States and how surprising they can be for international students."
       },
       {
-        heading: 'The Process',
-        body: 'We spent the first few hours of Macathon brainstorming before choosing a problem we had noticed across campus: gaps in restroom stall doors. We interviewed potential users, built a keychain-sized cover, and revised the mechanism during the sprint. I modeled and 3D-printed parts for the prototype we demonstrated to the judges.\n' +
-          '\n' +
-          'We chose a keychain format so travelers could carry the cover on something they already take with them. That gave us a size constraint when we revised the mechanism.',
-        images: [
-          {
-            src: placeholder,
-            alt: '',
-            caption: 'Placeholder for an early sketch or prototype'
-          },
-          {
-            src: placeholder,
-            alt: '',
-            caption: 'Placeholder for a revised prototype or workflow'
-          }
-        ]
+        heading: "Plan",
+        body: "We chose solo travelers as our initial audience because they regularly use unfamiliar public restrooms and could carry a small privacy tool on their keys. We photographed stall gaps across campus buildings and interviewed people we encountered. Those conversations left us unsure whether people would carry a product like this, even when they recognized the problem. We split into prototyping and pitch teams so we could build a working demo and show why someone might want to use it."
       },
       {
-        heading: 'Outcomes',
-        body: 'Won first place at Macathon in 2026. The judges told us our pitch helped people recognize how common restroom stall gaps are and got people outside our initial target groups to care about both the problem and the product.',
-        images: [
-          {
-            src: placeholder,
-            alt: '',
-            caption: 'Placeholder for the final prototype, screenshot, or results figure'
-          }
-        ]
+        heading: "Development",
+        body: "We explored several mechanisms, including a retractable tape measure. I took one apart and found that recreating its retraction mechanism was beyond what we could build during the sprint. Our first prototype used cloth wrapped around a spool. We worked through each problem as it came up, including how to mount the cover at the door and how to rewind it.",
+        contribution: "I led a three-person prototyping team, scoped what we could build, and helped interview people on campus. I developed the final design and demo, modeled the parts in Shapr3D, and printed them on Bambu printers in under six hours. I troubleshot failed prints and assembled the prototype using spare materials from the library to stand in for missing parts."
+      },
+      {
+        heading: "Outcome",
+        body: "The final prototype could hang from a carabiner. In use, it fit between the stall door and the wall, and the user could pull a paper screen from the housing to cover the gap. A hand crank rolled it back in. We won first place among 18 teams. The judges highlighted our prototype iterations and how the pitch got people outside our initial audience to notice the problem and care about it."
+      },
+      {
+        heading: "Future Development",
+        body: "I’d build an automatic rewind mechanism and replace the prototype paper with a more durable cover material."
+      },
+      {
+        heading: "Reflection",
+        body: "Our early conversations made me question whether people would want to carry the product. After the pitch, people were talking about stall gaps and noticing them in the theater’s own restrooms. I learned how much a concrete story and demo can change how people see an everyday problem. I also got faster at troubleshooting 3D prints and finding workable substitutes when a part failed or we ran out of time."
       }
     ]
   },

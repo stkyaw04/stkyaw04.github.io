@@ -60,23 +60,57 @@ function ProjectGallery({ images }) {
 }
 
 function ProjectEmbed({ embed }) {
-  const title = embed.title || (embed.kind === 'video' ? 'Project demo' : 'Project presentation')
+  const title =
+    embed.title ||
+    (embed.kind === 'video'
+      ? 'Project demo'
+      : 'Project presentation')
+
   const sx = {
     display: 'block',
     width: '100%',
     aspectRatio: embed.ratio || '16 / 9',
+    objectFit: 'contain',
     border: 0,
     borderRadius: 2,
     bgcolor: 'action.hover',
   }
 
   return (
-    <Box component="section" sx={{ mt: 4 }}>
-      <Typography component="h2" variant="h6" sx={{ mb: 1.5 }}>{title}</Typography>
+    <Box
+      component="section"
+      sx={{
+        minWidth: 0,
+        bgcolor: 'grey.100',
+        borderRadius: 3,
+        p: 2,
+      }}
+    >
+      <Typography
+        component="h3"
+        variant="subtitle1"
+        sx={{ mb: 1.5, fontWeight: 600 }}
+      >
+        {title}
+      </Typography>
+
       {embed.kind === 'video' ? (
-        <Box component="video" src={embed.src} controls preload="metadata" aria-label={title} sx={sx}>
+        <Box
+          component="video"
+          src={embed.src}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label={title}
+          sx={sx}
+        >
           {hasText(embed.captionsSrc) && (
-            <track kind="captions" src={embed.captionsSrc} srcLang="en" label="English" />
+            <track
+              kind="captions"
+              src={embed.captionsSrc}
+              srcLang="en"
+              label="English"
+            />
           )}
         </Box>
       ) : (
@@ -90,9 +124,15 @@ function ProjectEmbed({ embed }) {
           sx={sx}
         />
       )}
+
       {hasText(embed.url) && (
-        <Link href={embed.url} target="_blank" rel="noopener noreferrer" sx={{ display: 'inline-block', mt: 1 }}>
-          Open {title.toLowerCase()} in a new tab
+        <Link
+          href={embed.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          sx={{ display: 'inline-block', mt: 1, fontSize: '0.875rem' }}
+        >
+          Open in new tab ↗
         </Link>
       )}
     </Box>
@@ -118,7 +158,7 @@ export default function ProjectDetails({ project, onBack }) {
     (embed) => hasText(embed?.src) && ['iframe', 'video'].includes(embed.kind)
   )
   const facts = [
-    ['Context', project.context],
+    ['For', project.context],
     ['Collaboration', project.collaboration],
     ['Role', project.role],
     ['Timeline', project.timeline],
@@ -130,7 +170,7 @@ export default function ProjectDetails({ project, onBack }) {
   return (
     <Box
       component="article"
-      sx={{ width: '100%', maxWidth: 900, boxSizing: 'border-box', mx: 'auto', px: { xs: 2, md: 4 }, pt: 6, pb: 10, textAlign: 'left' }}
+      sx={{ width: '100%', maxWidth: '80%', boxSizing: 'border-box', mx: 'auto', px: { xs: 2, md: 4 }, pt: 6, pb: 10, textAlign: 'left' }}
     >
       {onBack && (
         <Button startIcon={<ArrowBackIcon />} onClick={onBack} sx={{ mb: 3 }}>
@@ -138,51 +178,135 @@ export default function ProjectDetails({ project, onBack }) {
         </Button>
       )}
 
-      <Box sx={{ textAlign: 'center' }}>
+      <Box sx={{ textAlign: 'left' }}>
         <Typography
           ref={headingRef}
           tabIndex={-1}
           component="h1"
           variant="h3"
-          sx={{ fontWeight: 700, color: 'primary.main', textAlign: 'center' }}
+          sx={{ fontWeight: 700, color: 'primary.main', textAlign: 'left' }}
         >
           {project.title}
         </Typography>
-        {hasText(project.description) && <Typography sx={{ mt: 1 }}>{project.description}</Typography>}
       </Box>
 
-      {gallery.length > 0 && <ProjectGallery key={projectId} images={gallery} />}
+      {hasOverview && (
+        <Box
+          component="section"
+          sx={{
+            mt: 2,
+            border: 1,
+            borderColor: 'divider',
+            borderRadius: 2,
+            p: 3,
+          }}
+        >
+          <Typography component="h2" variant="h6">
+            Overview
+          </Typography>
 
-      {(facts.length > 0 || hasOverview) && (
-        <Box sx={{
-          display: 'grid',
-          gridTemplateColumns: facts.length && hasOverview
-            ? { xs: '1fr', sm: 'minmax(0, 2fr) minmax(0, 3fr)' }
-            : '1fr',
-          gap: 3, mt: 4, py: 2, borderBlock: '1px solid', borderColor: 'divider',
-        }}>
+          <Typography sx={{ mt: 0.5, lineHeight: 1.6 }}>
+            {project.overview}
+          </Typography>
+        </Box>
+      )}
+
+      {(gallery.length > 0 || facts.length > 0) && (
+        <Box sx={{ mt: 3 }}>
+          {gallery.length > 0 && (
+            <ProjectGallery key={projectId} images={gallery} />
+          )}
+
           {facts.length > 0 && (
-            <Box component="dl" sx={{ m: 0, display: 'grid', gap: 1 }}>
+            <Box
+              component="dl"
+              sx={{
+                m: 0,
+                mt: 3,
+                display: 'grid',
+                gridTemplateColumns: {
+                  xs: '1fr',
+                  sm: 'repeat(2, 1fr)',
+                  md: 'repeat(3, 1fr)',
+                },
+                gap: 2,
+              }}
+            >
               {facts.map(([label, value]) => (
-                <Box key={label}>
-                  <Typography component="dt" variant="body2" sx={{ fontWeight: 700 }}>{label}</Typography>
-                  <Typography component="dd" sx={{ m: 0 }}>{value}</Typography>
+                <Box
+                  key={label}
+                  sx={{
+                    bgcolor: 'white',
+                    borderRadius: 3,
+                    p: 2.5,
+                    minWidth: 0,
+                    overflowWrap: 'anywhere',
+                    textAlign: 'left',
+                    boxShadow: 2
+                  }}
+                >
+                  <Typography
+                    component="dt"
+                    variant="body1"
+                    sx={{
+                      color: 'primary.main',
+                      fontWeight: 1000,
+                      mb: 0.5,
+                    }}
+                  >
+                    {label}:
+                  </Typography>
+
+                  <Typography
+                    component="dd"
+                    variant="body1"
+                    sx={{
+                      color: 'text.primary',
+                      fontWeight: 400,
+                      m: 0,
+                    }}
+                  >
+                    {value}
+                  </Typography>
                 </Box>
               ))}
-            </Box>
-          )}
-          {hasOverview && (
-            <Box component="section">
-              <Typography component="h2" variant="h6">Overview</Typography>
-              <Typography sx={{ mt: 0.5, lineHeight: 1.6 }}>{project.overview}</Typography>
             </Box>
           )}
         </Box>
       )}
 
+      {embeds.length > 0 && (
+        <Box component="section" sx={{ mt: 5 }}>
+          <Typography
+            component="h2"
+            variant="h5"
+            sx={{ mb: 2, fontWeight: 600 }}
+          >
+            Project Media
+          </Typography>
+
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: {
+                xs: '1fr',
+                md: 'repeat(2, minmax(0, 1fr))',
+              },
+              gap: 3,
+              alignItems: 'start',
+            }}
+          >
+            {embeds.map((embed) => (
+              <ProjectEmbed key={embed.src} embed={embed} />
+            ))}
+          </Box>
+        </Box>
+      )}
+
+
       {links.length > 0 && (
         <Box component="section" sx={{ mt: 3 }}>
-          <Typography component="h2" variant="h6">Links</Typography>
+          <Typography component="h2" variant="h5">Links</Typography>
           <Box component="ul" sx={{ mt: 0.5, mb: 0, pl: 3 }}>
             {links.map(({ label, url }) => (
               <li key={url}><Link href={url} target="_blank" rel="noopener noreferrer">{label}</Link></li>
@@ -190,8 +314,6 @@ export default function ProjectDetails({ project, onBack }) {
           </Box>
         </Box>
       )}
-
-      {embeds.map((embed) => <ProjectEmbed key={embed.src} embed={embed} />)}
 
       {project.sections?.map((section) => {
         const images = (section.images ?? []).filter((image) => hasText(image?.src))

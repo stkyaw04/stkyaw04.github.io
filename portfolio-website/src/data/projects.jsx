@@ -49,11 +49,11 @@ const projectDetails = [
       }
     ],
     context: "Macathon 24-Hour Innovation & Entrepreneurship Competition",
-    collaboration: "Team of six with Lorenzo Gurrola, Elma Mosaic, Zai Spencer, Joseph Saputra, and Makol Chuol",
-    timeline: "24 hours",
+    collaboration: "Team of Six Members",
+    timeline: "~24 hours",
     status: "Completed",
     role: "Prototyping lead",
-    tools: "Shapr3D, Bambu 3D printers, physical prototyping, and user interviews",
+    tools: "Shapr3D, Bambu & Prusa 3D printers",
     links: [
       {
         label: "Team Pangea takes first place at Macathon — Macalester News",
@@ -82,29 +82,27 @@ const projectDetails = [
     ],
     sections: [
       {
-        heading: "Motivation",
-        body: "The idea started in a restroom in Olin-Rice, where the stall-door gap was wide enough for me to make eye contact with someone washing their hands. My teammates had noticed similar gaps, although the level of discomfort varied. Conversations with our advisors opened up a discussion about how common these gaps are in the United States and how surprising they can be for international students."
-      },
-      {
-        heading: "Plan",
-        body: "We chose solo travelers as our initial audience because they regularly use unfamiliar public restrooms and could carry a small privacy tool on their keys. We photographed stall gaps across campus buildings and interviewed people we encountered. Those conversations left us unsure whether people would carry a product like this, even when they recognized the problem. We split into prototyping and pitch teams so we could build a working demo and show why someone might want to use it."
+        heading: "Problem Statement",
+        body: "When using the women's bathrooms on campus, I noticed that the stall doors often had gaps in between the door and the wall, leaving an uncomfortable vertical gap large enough to see in and out. Beyond the campus buildings, this is also a common problem in public restrooms that is often a discourse topic on social media, especially amongst travelers to the United States. We wanted to explore how to address the gap problem in a way that was portable and could be used in any public restroom.",
+        images: [
+          {}
+        ]
       },
       {
         heading: "Development",
-        body: "We explored several mechanisms, including a retractable tape measure. I took one apart and found that recreating its retraction mechanism was beyond what we could build during the sprint. Our first prototype used cloth wrapped around a spool. We worked through each problem as it came up, including how to mount the cover at the door and how to rewind it.",
-        contribution: "I led a three-person prototyping team, scoped what we could build, and helped interview people on campus. I developed the final design and demo, modeled the parts in Shapr3D, and printed them on Bambu printers in under six hours. I troubleshot failed prints and assembled the prototype using spare materials from the library to stand in for missing parts."
+        body: "We assigned each of our 6 member roles and split into prototyping and pitch teams. As the prototype lead, I coordinated the efforts of ideating and building our physical prototypes where we explored several mechanisms, starting with the retraction of tape measures. I took one apart and found that recreating its retraction mechanism was beyond what we could build during the timeline. Our first prototype used cloth wrapped around a spool and we physically tested it on stalls, working through each problem as it came up, including how to mount the cover at the door and how to rewind it. After many iterations with different found materials and learning from each failure, I designed and 3D modeled a housing that could be printed and assembled with a hand crank to retract a cloth cover. Me and my team troubleshooted 3D prints and assembled the prototype using spare materials from the library to stand in for missing parts which included the cloth cover and the suction cups to mount the housing to the stall door and wall.",
       },
       {
         heading: "Outcome",
-        body: "The final prototype could hang from a carabiner. In use, it fit between the stall door and the wall, and the user could pull a paper screen from the housing to cover the gap. A hand crank rolled it back in. We won first place among 18 teams. The judges highlighted our prototype iterations and how the pitch got people outside our initial audience to notice the problem and care about it."
+        body: "The final prototype had a keychain hole that could hang from a carabiner. In use, it fit between the stall door and the wall, and the user could pull a paper screen from the housing to cover the gap and a hand crank to roll it back in afterwards. This manual mechanism is simple and effective to use but it is treated as a temporary prototype for our goal which is an automated solution. We won first place among 18 teams, with the judges highlighting our prototype iterations and how the pitch got people outside our initial audience to notice the problem and care about it. We also received a lot of positive feedback from the audience and other teams about how they had noticed the problem themselves and were excited to see a solution and we were thrilled to hear people talk about it in the restrooms after the event.",
       },
       {
         heading: "Future Development",
-        body: "I’d build an automatic rewind mechanism and replace the prototype paper with a more durable cover material."
+        body: "If given more time and resources, we would explore an automated mechanism to retract the screen and a more durable material for the screen itself. We would also explore how to make the housing more compact and easier to carry since it is currently bulkier than we would like for a keychain-sized device but the trade-off between screen size and durability is a challenge itself."
       },
       {
         heading: "Reflection",
-        body: "Our early conversations made me question whether people would want to carry the product. After the pitch, people were talking about stall gaps and noticing them in the theater’s own restrooms. I learned how much a concrete story and demo can change how people see an everyday problem. I also got faster at troubleshooting 3D prints and finding workable substitutes when a part failed or we ran out of time."
+        body: "I learned and gained experience on rapid prototyping, 3D modeling, and troubleshooting 3D printing issues. I also learned how to work with a team under a tight timeline and how to communicate effectively with my teammates to make sure we were all on the same page and working towards the same goal. I also learned the power of storytelling andhow to pitch our idea effectively and how to present our prototype in a way that was engaging and informative. One of the most valuable advice from a judge was that we could have the best product in the world but if we can't tell the story of why it matters, no one will care. I will carry this advice with me in future projects and presentations."
       }
     ]
   },

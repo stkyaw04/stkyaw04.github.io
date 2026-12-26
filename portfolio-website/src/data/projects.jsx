@@ -1,4 +1,5 @@
 import placeholder from '../assets/placeholder.png'
+
 import privy from '../assets/the_privy/privy_prototype.png'
 import privy_first_place from '../assets/the_privy/first_place.jpeg'
 import privy_demo from '../assets/the_privy/demo_1.jpg'
@@ -6,7 +7,14 @@ import privy_demo_2 from '../assets/the_privy/demo_2.jpg'
 import privy_model from '../assets/the_privy/privy_model.png'
 import privyDemo from '../assets/the_privy/privy_demo_vid.MOV'
 import privyAward from '../assets/the_privy/first_place_video.mov'
-import sickDrift from '../assets/sick_stick/final_prototype.jpeg'
+
+import sickDriftHifi from '../assets/sick_stick/final_prototype.jpeg'
+import sickDriftHifi2 from '../assets/sick_stick/final_prototype_2.jpeg'
+import sickDriftHifi3 from '../assets/sick_stick/first_iteration.jpeg'
+import sickDriftUserTesting from '../assets/sick_stick/user_testing.jpeg'
+import sickDriftLofi from '../assets/sick_stick/lofi.jpeg'
+import finalPresentationVid from '../assets/sick_stick/final_presentation.mov'
+
 import thirdLimb from '../assets/third_limb.png'
 import skinLesionClassifier from '../assets/skin_lesion_classifier.png'
 import draftRace from '../assets/draft_race.png'
@@ -107,29 +115,55 @@ const projectDetails = [
     ]
   },
   {
-    id: 'sick-drift',
-    title: 'Sick Drift',
-    description: 'A ten-button game controller designed for play with one hand.',
-    overview: "The prototype uses ten mechanical switches and sends keyboard inputs through CircuitPython.",
+    id: 'sick-stick',
+    title: 'Sick Stick: One-Handed Game Controller',
+    description: 'Sick Stick is a one-handed controller currently developed to play Minecraft with a single hand for users with disability or situational impairment.',
     tags: [
-      'design'
+      'design',
+      'technical'
     ],
     gallery: [
       {
-        src: sickDrift,
-        alt: 'Ten-button controller prototype',
-        caption: 'Ten-button controller prototype'
+        src: sickDriftHifi,
+        alt: 'Final Hi-fidelity prototype of the Sick Stick controller',
+        caption: 'Final Hi-fidelity prototype of the Sick Stick controller'
+      },
+      {
+        src: sickDriftHifi2,
+        alt: 'Final Hi-fidelity prototype of the Sick Stick controller with hand holding it',
+        caption: 'Final Hi-fidelity prototype of the Sick Stick controller with hand placement'
+      },
+      {
+        src: sickDriftHifi3,
+        alt: 'First iteration of the Hifi Sick Stick controller prototype',
+        caption: 'First iteration of the Hifi Sick Stick controller prototype'
+      },
+      {
+        src: sickDriftUserTesting,
+        alt: 'User testing session for the Sick Stick controller',
+        caption: 'User testing session for the Sick Stick controller'
       }
     ],
-    context: 'Human-Computer Interaction',
-    role: 'Designer and hardware prototyper',
-    tools: 'CAD, 3D printing, Gateron switches, Adafruit NeoKey breakout boards, CircuitPython',
-    status: 'Prototype developed',
+    links: [
+      {
+        label: 'Github Repository',
+        url: 'https://github.com/stkyaw04/OpenAT_Sick-Stick'
+      },
+      {
+        label: "Designing for One-Handed Gaming—The Sick Stick - Medium Article",
+        url: "https://medium.com/macalester-hci/designing-for-one-handed-gaming-the-sick-stick-9641fa91a517"
+      }
+    ],
+    context: 'Human-Computer Interaction Coursework',
+    collaboration: 'Team of Four Members',
+    timeline: 'Multiple Design Sprints over 2 months',
+    role: 'Designer and Hardware Lead',
+    tools: 'CircuitPython, Arduino IDE, Shapr3D, Soldering Kit, Bambu 3D Printer, Prusa 3D Printer',
+    status: 'In Progress',
     sections: [
       {
-        heading: 'The Project',
-        body: 'Many games ask players to move and perform another action at the same time. We wanted to explore how a controller could make those combinations reachable for someone playing with one hand.',
-        contribution: 'Iterated on the curved handle, recessed the switch mounts, and designed custom keycaps for the prototype.'
+        heading: 'Problem Statement',
+        body: 'Conventional game controllers and keyboards require two hands to operate, which can be difficult or impossible for users with disability or situational impairment. We wanted to explore how to design a one-handed controller, picking Minecraft as a test game because it is widely played and has a variety of controls that can be mapped to a single hand.',
       },
       {
         heading: 'The Process',
@@ -138,16 +172,25 @@ const projectDetails = [
           'We focused the sprint on a right-handed layout for players with enough finger mobility to reach the switches. The breakout boards constrained how closely we could place the buttons, so we planned to use remapping to see which reach issues would still require a hardware change.',
         images: [
           {
-            src: placeholder,
-            alt: '',
-            caption: 'Placeholder for an early sketch or prototype'
+            src: sickDriftLofi,
+            alt: 'First Low-fidelity prototype of the Sick Stick controller',
+            caption: 'First Low-fidelity prototype of the Sick Stick controller'
           },
           {
-            src: placeholder,
-            alt: '',
-            caption: 'Placeholder for a revised prototype or workflow'
+            src: sickDriftHifi3,
+            alt: 'First iteration of the Hifi Sick Stick controller prototype from the first Design Sprint',
+            caption: 'First iteration of the Hifi Sick Stick controller prototype from the first Design Sprint'
+          },
+          {
+            src: sickDriftHifi2,
+            alt: 'Final Hi-fidelity prototype of the Sick Stick controller with hand holding it',
+            caption: 'Final Hi-fidelity prototype of the Sick Stick controller with hand placement'
           }
         ]
+      },
+      {
+        heading: 'Hardware and Software Development',
+        body: 'As the hardware lead due to prior experience, I was in charge of designing and testing the electrical components of the controller to imform the technical feasibility of the design. I designed the circuitry where we tested different microcontrollers and breakout boards to find the best fit for our design. I also designed the PCB layout and soldered the components onto the board. I also worked on the software side, programming the microcontroller to read the button inputs and send them to the computer as keyboard inputs.',
       },
       {
         heading: 'Outcomes',
@@ -164,6 +207,14 @@ const projectDetails = [
         heading: 'Reflections',
         body: 'The right-handed layout and fixed button spacing limit who can use the prototype. I would involve left-handed players and players with limited reach or grip earlier in the next iteration.'
       }
+    ],
+    embeds: [
+      {
+        kind: 'video',
+        title: 'Snipppet of the final presentation',
+        src: finalPresentationVid,
+        ratio: '16 / 9'
+      },
     ]
   },
   {
@@ -201,7 +252,7 @@ const projectDetails = [
             src: placeholder,
             alt: '',
             caption: 'Placeholder for an early sketch or prototype'
-          },
+          }, 
           {
             src: placeholder,
             alt: '',
@@ -220,6 +271,9 @@ const projectDetails = [
           }
         ]
       }
+    ],
+    embeds: [
+      {}
     ]
   },
   {

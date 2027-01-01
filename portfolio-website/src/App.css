@@ -6,8 +6,10 @@
   align-items: left;  
 }
 
-.container {
-  margin-top: 0px;
+.banner-menu {
+  width: 20%;
+  min-height: 100%;
+  margin-top: 0;
 }
 
 .project-links > h3 {

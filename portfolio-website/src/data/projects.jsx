@@ -1,6 +1,6 @@
 import placeholder from '../assets/placeholder.png'
 
-import privy from '../assets/the_privy/privy_prototype.png'
+import privy from '../assets/the_privy/privy_cover.png'
 import privy_first_place from '../assets/the_privy/first_place.jpeg'
 import privy_demo from '../assets/the_privy/demo_1.jpg'
 import privy_demo_2 from '../assets/the_privy/demo_2.jpg'
@@ -124,12 +124,12 @@ const projectDetails = [
     ],
     gallery: [
       {
-        src: sickDriftHifi,
+        src: sickDriftHifi2,
         alt: 'Final Hi-fidelity prototype of the Sick Stick controller',
         caption: 'Final Hi-fidelity prototype of the Sick Stick controller'
       },
       {
-        src: sickDriftHifi2,
+        src: sickDriftHifi,
         alt: 'Final Hi-fidelity prototype of the Sick Stick controller with hand holding it',
         caption: 'Final Hi-fidelity prototype of the Sick Stick controller with hand placement'
       },

@@ -1,18 +1,71 @@
-import { Box, Link, Typography } from '@mui/material'
-import EmailIcon from '@mui/icons-material/Email'
-import LinkedInIcon from '@mui/icons-material/LinkedIn'
-import GitHubIcon from '@mui/icons-material/GitHub'
-import portrait from '../assets/portrait.png' // EDIT: swap for your own photo
 
-// Put this file at src/pages/Home.jsx
-// Everything marked EDIT is placeholder text for you to replace.
+import { Box, Typography } from '@mui/material'
+import placeholder from '../assets/placeholder.png'
+import image1 from '../assets/home/1.jpeg'
+import image2 from '../assets/home/2.jpeg'
+import image3 from '../assets/home/3.png'
+import image4 from '../assets/home/4.jpeg'
+import image5 from '../assets/home/5.jpeg'
+import image6 from '../assets/home/6.jpeg'
+import image7 from '../assets/home/7.jpeg'
+import image8 from '../assets/home/8.jpeg'
 
-// EDIT: your real links. Add or remove entries freely.
-const links = [
-  { label: 'Email', href: 'mailto:skyaw@macalester.edu', icon: <EmailIcon /> },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/your-name', icon: <LinkedInIcon /> },
-  { label: 'GitHub', href: 'https://github.com/your-username', icon: <GitHubIcon /> },
+
+
+// Replace these paths with your own images
+const topImages = [
+  image1,
+  image2,
+  image3,
+  image4
 ]
+
+const bottomImages = [
+  image5,
+  image6,
+  image7,
+  image8
+]
+
+// Reusable image banner
+
+function ImageBanner({ images }) {
+  return (
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+        gridTemplateRows: 'minmax(0, 1fr)',
+        gap: 0,
+        width: '100%',
+        height: '100%',
+        minHeight: 0,
+        minWidth: 0,
+        flex: '1 1 0',
+        overflow: 'hidden',
+      }}
+    >
+      {images.map((src, index) => (
+        <Box
+          key={index}
+          component="img"
+          src={src}
+          alt={`Gallery image ${index + 1}`}
+          sx={{
+            width: '100%',
+            height: '100%',
+            minWidth: 0,
+            minHeight: 0,
+            display: 'block',
+            objectFit: 'cover',
+            objectPosition: 'center',
+          }}
+        />
+      ))}
+    </Box>
+  )
+}
+
 
 export default function Home() {
   return (
@@ -21,72 +74,73 @@ export default function Home() {
       aria-labelledby="intro-heading"
       sx={{
         width: '100%',
+        height: '100%',
+        minHeight: 0,
+        overflow: 'hidden',
         boxSizing: 'border-box',
-        maxWidth: 1000,
-        mx: 'auto',
-        px: { xs: 2, md: 4 },
-        pt: { xs: 5, md: 10 },
-        pb: 10,
-        display: 'grid',
-        gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 360px) minmax(0, 1fr)' },
-        gap: { xs: 4, md: 8 },
-        alignItems: 'center',
-        textAlign: 'left',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 0,
+        p: 0,
+        m: 0,
+        overflow: 'hidden',
       }}
     >
+      {/* TOP IMAGE BANNER */}
+      <ImageBanner images={topImages} />
+
+      {/* INTRODUCTION */}
       <Box
-        component="img"
-        src={portrait}
-        alt="Su Thiri Kyaw" // EDIT: describe your photo
         sx={{
+          display: 'flex',
+          minHeight: 0,
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: { xs: 3, md: 6 },
           width: '100%',
-          maxWidth: 360,
-          aspectRatio: '4 / 5',
-          objectFit: 'cover',
-          borderRadius: 6,
-          boxShadow: 'var(--shadow-lift)',
+          boxSizing: 'border-box',
+          px: 0,
+          py: { xs: 3, md: 4 },
+          flexWrap: { xs: 'wrap', md: 'nowrap' },
         }}
-      />
+      >
+        {/* INTRO TEXT */}
+        <Box sx={{ maxWidth: 1000 }}>
+          <Typography
+            id="intro-heading"
+            variant="h4"
+            component="h2"
+            sx={{
+              fontWeight: 600,
+              lineHeight: 1.15,
+            }}
+          >
+            Mingalabar!
+          </Typography>
 
-      <Box>
-        <Typography
-          id="intro-heading"
-          variant="h4"
-          component="h2"
-          sx={{ fontWeight: 700, lineHeight: 1.15 }}
-        >
-          {/* EDIT: your greeting */}
-          Mingalabar!
-        </Typography>
+          <Typography sx={{ mt: 2, lineHeight: 1.8 }}>
+            I'm a senior at Macalester College studying Computer Science
+            and English, originally from Myanmar.
+          </Typography>
 
-        {/* EDIT: two or three short paragraphs about you */}
-        <Typography sx={{ mt: 2, maxWidth: 520, lineHeight: 1.7 }}>
-          I&rsquo;m a senior at Macalester College studying Computer Science and English, originally from Myanmar.
+          <Typography sx={{ mt: 2, lineHeight: 1.8 }}>
+            I'm curious about how people interact with technology and
+            how we can make those interactions a little more intuitive,
+            accessible, and fun. From writing code to tinkering with
+            hardware, I enjoy turning ideas into things that make a
+            difference.
+          </Typography>
 
-          I&rsquo;m curious about how people interact with technology and how we can make those interactions a little more intuitive, accessible, and fun. From writing code to tinkering with hardware, I enjoy turning ideas into things that make a difference.
-        </Typography>
-        <Typography sx={{ mt: 2, maxWidth: 520, lineHeight: 1.7 }}>
-          Take a look at my projects, writing and research using the menu above, or reach out to me using the links below!
-        </Typography>
+          <Typography sx={{ mt: 2, lineHeight: 1.8 }}>
+            Take a look at my projects, writing and research using the
+            menu, or reach out to me using the links below!
+          </Typography>
 
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 3, rowGap: 1, mt: 3 }}>
-          {links.map(({ label, href, icon }) => {
-            const external = href.startsWith('http')
-            return (
-              <Link
-                key={label}
-                href={href}
-                underline="hover"
-                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-                sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75, fontWeight: 500 }}
-              >
-                {icon}
-                {label}
-              </Link>
-            )
-          })}
         </Box>
       </Box>
+
+      {/* BOTTOM IMAGE BANNER */}
+      <ImageBanner images={bottomImages} />
     </Box>
   )
 }

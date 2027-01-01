@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import {ButtonGroup, Button, Typography, Box} from '@mui/material'
+import {ButtonGroup, Button, Typography, Paper, Box} from '@mui/material'
 import './App.css'
 import DesignProjects from './pages/DesignProjects'
 import TechnicalProjects from './pages/TechnicalProjects'
@@ -13,12 +13,21 @@ import { useTheme } from '@mui/material'
 import Petals from './components/Petals'
 import ProjectDetails from './pages/ProjectDetails'
 
+// new layout
+import NameBanner from './components/NameBanner'
+import SideMenu from './components/SideMenu'
+import Projects from './pages/Projects'
+import SideQuests from './pages/SideQuests'
+
 const pages = [
-  { id: 'design', label: 'Design Projects' },
-  { id: 'technical', label: 'Technical Projects' },
-  { id: 'data', label: 'Data Projects' },
-  { id: 'research', label: 'Research' },
+  { id: 'home', label: 'Home' },
+  { id: 'projects', label: 'Projects '},
+  // { id: 'design', label: 'Design Projects' },
+  // { id: 'technical', label: 'Technical Projects' },
+  // { id: 'data', label: 'Data Projects' },
+  // { id: 'research', label: 'Research' },
   { id: 'writing', label: 'Papers & Prose' },
+  { id: 'sidequests', label: 'Side Quests' },
 ]
 
 const lifted = {
@@ -41,50 +50,34 @@ function App() {
   return (
     <>
     <Petals />
-    <div className='container'>
-      <Typography
-        variant="h1"
-        sx={{
-          fontWeight: 700,
-          fontSize: 'clamp(2.5rem, 4vw, 3.75rem)',
-          letterSpacing: '-0.02em',
-          color: '#99547e'
-        }}
-      >
-        Su Thiri Kyaw
-      </Typography>
-      <div className="page-menu">
-        <ButtonGroup variant="outlined">
-          <IconButton aria-label="Home Page" onClick={() => goTo('home')} sx={{mr: 2, color: theme.palette.icon.main}}>
-            <HomeIcon />
-          </IconButton>
-          {pages.map(({ id, label }) => (
-            <Button
-              key={id}
-              variant={page === id ? 'contained' : 'outlined'}
-              aria-current={page === id ? 'page' : undefined}
-              onClick={() => goTo(id)}
-              sx={page === id ? undefined : lifted}
-            >
-              {label}
-            </Button>
-          ))}
-        </ButtonGroup>
-      </div>
-    </div>
-
-      {project ? (
-        <ProjectDetails project={project} onBack={() => setProject(null)} />
-      ) : (
-        <>
-          {page === 'home' && <Home />}
-          {page === 'technical' && <TechnicalProjects onSelect={setProject} />}
-          {page === 'design' && <DesignProjects onSelect={setProject} />}
-          {page === 'data' && <DataProjects onSelect={setProject} />}
-          {page === 'research' && <Research onSelect={setProject} />}
-          {page === 'writing' && <Writing />}
-        </>
-      )}
+    {/* <div className='container'>
+      <NameBanner />
+      <SideMenu pages={pages} currentPage={page} onPageChange={goTo} />
+    </div> */}
+    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', minHeight: 0, overflow: 'hidden', }}>
+      <NameBanner />
+      <Box sx={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden', }}>
+          <SideMenu pages={pages} currentPage={page} onPageChange={goTo} />
+          <Box component="main" sx={{ flex: 1, minWidth: 0 }}>
+              {project ? (
+                <ProjectDetails project={project} onBack={() => setProject(null)} />
+              ) : (
+                <>
+                  {page === 'home' && <Home />}
+                  {page === 'technical' && <TechnicalProjects onSelect={setProject} />}
+                  {page === 'design' && <DesignProjects onSelect={setProject} />}
+                  {page === 'data' && <DataProjects onSelect={setProject} />}
+                  {page === 'research' && <Research onSelect={setProject} />}
+                  {page === 'writing' && <Writing />}
+                  {page === 'projects' && (
+                    <Projects onSelect={setProject} />
+                  )}
+                  {page === 'sidequests' && <SideQuests />}
+                </>
+              )}
+          </Box>
+      </Box>
+    </Box> 
     </>
   )
 }

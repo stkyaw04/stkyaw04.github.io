@@ -2,12 +2,12 @@
 .page-menu {
   padding-top: 1%;
   display: flex;
-  justify-content: center;
-  align-items: center;  
+  justify-content: flex-start;
+  align-items: left;  
 }
 
 .container {
-  margin-top: 100px;
+  margin-top: 0px;
 }
 
 .project-links > h3 {
